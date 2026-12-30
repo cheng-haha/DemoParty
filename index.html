@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can we solve robot tasks with Heuristic Learning? · DemoParty</title>
+  <meta name="author" content="Dongzhou Cheng">
+  <meta name="description" content="We use heuristic learning to write code for two simulated YAM arms and test how they respond when objects move.">
+  <link rel="icon" type="image/svg+xml" href="assets/cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab/start.js"></script>
+  <script src="player.js" defer></script>
+  <script src="pipeline.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Sections">
+    <a href="#play">Try it live</a>
+    <a href="#introduction">Introduction</a>
+    <a href="#learning">Heuristic learning<span> for robot control</span></a>
+    <a href="#results">Results</a>
+    <a href="#handoff">Demo · Moving the cup</a>
+    <a href="#references">References</a>
+  </nav>
+
+  <header id="top">
+    <h1>Can we solve robot tasks<br> with Heuristic Learning?</h1>
+    <p class="byline">Dongzhou Cheng</p>
+    <time datetime="2026-12-29">December 29, 2026</time>
+    <p class="code-link"><a href="https://github.com/cheng-haha/DemoParty">Code</a></p>
+
+    <figure aria-label="Highlights from the four simulated tasks">
+      <div class="player">
+        <div class="chapters" role="group" aria-label="Jump to a task" hidden>
+          <button data-start="0" aria-pressed="true"><img src="assets/cube.svg" alt="">Cube</button>
+          <button data-start="5.2" aria-pressed="false"><img src="assets/letters.svg" alt="">JEPA</button>
+          <button data-start="25.2" aria-pressed="false"><img src="assets/marker.svg" alt="">Marker</button>
+          <button data-start="35.2" aria-pressed="false"><img src="assets/buds.svg" alt="">AirPods</button>
+        </div>
+        <video src="assets/highlights.mp4" poster="assets/highlights.jpg" controls loop muted playsinline
+               width="1280" height="480" aria-label="Four excerpts. The left view shows both arms. The right view follows a gripper."></video>
+      </div>
+      <figcaption id="page-note">* MuJoCo for fast iteration · Blender for demos only</figcaption>
+    </figure>
+
+    <figure class="parameters">
+      <figcaption>Learned policy parameters</figcaption>
+      <div class="comparison">
+        <p><strong>18 M</strong><small>“I solved JEPA” model</small></p>
+        <em>vs</em>
+        <p><strong>0 M</strong><small>“Heuristic learning” model</small></p>
+      </div>
+    </figure>
+  </header>
+
+  <main>
+    <section id="play">
+      <h2>Try it live</h2>
+      <div id="sandbox">
+        <div id="intro">
+          <button id="launch">Start simulation <span aria-hidden="true">↗</span></button>
+          <span id="loading" role="status">First load downloads the physics and vision libraries.</span>
+        </div>
+        <div id="bench" hidden>
+          <div class="tasks" role="group" aria-label="Live task">
+            <button data-task="marker" aria-pressed="true">Marker</button>
+            <button data-task="jepa">JEPA</button>
+            <button data-task="cube">Cube</button>
+            <button data-task="airpods">AirPods</button>
+          </div>
+          <div id="viewport">
+            <canvas id="world" aria-label="Interactive YAM workcell. Drag a loose object to move it or drag empty space to orbit."></canvas>
+            <output id="phase"></output>
+            <button id="home" aria-label="Reset camera" title="Reset camera">⌖</button>
+          </div>
+          <div class="tools">
+            <button id="run">Run</button><button id="reset">Reset</button><button id="shuffle">Shuffle</button>
+            <span id="elapsed"></span>
+          </div>
+          <div id="settings">
+            <label><input type="checkbox" id="random-size" checked> Shuffle sizes too</label>
+            <button id="default">Default layout</button>
+          </div>
+          <div id="sizes" aria-label="Object dimensions"></div>
+          <p id="tip" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>We use four tasks from INTACT-Zero <a class="cite" href="#ref-intact">[1]</a>. The original robots run a neural net. Our simulated YAM arms run GPT-6.3 Astra’s code.</p>
+      <p>The simulator knows the marker’s position and whether the gripper touches it. <strong>We don’t give the policy this privileged information.</strong></p>
+      <p><strong>The policy uses raw RGB images, joint angles and gripper openings.</strong> It estimates sizes from RGB using camera calibration and known proportions.</p>
+      <p>So how does Astra write the code?</p>
+    </section>
+
+    <section id="learning">
+      <h2>Heuristic learning for robot control</h2>
+      <p>We collect demonstrations, fine-tune a model, test it on the robot and repeat. We hate that loop.</p>
+      <p>The first step alone takes ages. In our experience, fine-tuning a policy like <a href="https://www.pi.website/blog/pi05" aria-label="Pi 0.5">π<sub>0.5</sub></a>&nbsp;<a class="cite" href="#ref-pi05">[2]</a> for a moderately difficult task can take 2–4 hours on eight&nbsp;A100s. Even slight changes in layout or lighting can trip up an overfit model.</p>
+      <p>Real-world DAgger or RL can take even longer. We have to watch every move.</p>
+      <p>So we use heuristic learning <a class="cite" href="#ref-weng">[3]</a>. Astra runs the code in simulation and uses feedback from each trial to revise it. For example, ASPIRE <a class="cite" href="#ref-aspire">[4]</a> debugs robot code this way.</p>
+      <p>RoboSimStudio <a class="cite" href="#ref-robosimstudio">[5]</a> suggests today’s best models can build realistic simulations from video. If the same things go wrong, the same fixes might work.</p>
+      <p>Astra first builds a simulation of the real scene. Then it writes and refines the control code.</p>
+      <figure id="pipeline" hidden aria-label="Heuristic learning">
+        <canvas role="img" aria-label="GPT-6.3 Astra estimates the scene geometry and builds a simulation. It writes control code, reviews simulated trials and revises the code between trials. During testing, only the frozen code receives sensor readings and sends commands to the simulated robot."></canvas>
+        <figcaption>Astra estimates sizes and positions.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>We run 100 trials per task and setting. The policy passes <strong>1,172 of 1,200</strong> (97.67%).</p>
+      <ol>
+        <li><em>Random geometry.</em> We vary object sizes and proportions.</li>
+        <li><em>Random initialization.</em> We randomize starting positions and angles.</li>
+        <li><em>Random perturbation.</em> We repeat those layouts with two random moves at preset stages. Both must take effect.</li>
+      </ol>
+      <table aria-label="Simulation validation success rates, 100 trials per task and condition">
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col" data-recording="geometry">Random geometry</th>
+            <th scope="col" data-recording="original">Random initialization</th>
+            <th scope="col" data-recording="moved">Random perturbation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="assets/jepa.mp4"><span>Spell </span>JEPA</a></th>
+            <td><a href="assets/demos/jepa_geometry.webp">100%</a></td>
+            <td><a href="assets/demos/jepa_clean.webp">100%</a></td>
+            <td><a href="assets/demos/jepa_drag.webp">100%</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="assets/cube.mp4"><span>Turn one face of a </span>cube</a></th>
+            <td><a href="assets/demos/cube_geometry.webp">96%</a></td>
+            <td><a href="assets/demos/cube_clean.webp">100%</a></td>
+            <td><a href="assets/demos/cube_drag.webp">100%</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="assets/marker.mp4">Marker<span> into cup</span></a></th>
+            <td><a href="assets/demos/marker_geometry.webp">97%</a></td>
+            <td><a href="assets/demos/marker_clean.webp">96%</a></td>
+            <td><a href="assets/demos/marker_drag.webp">97%</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="assets/airpods.mp4">AirPods<span> insertion and lid closure</span></a></th>
+            <td><a href="assets/demos/airpods_geometry.webp">98%</a></td>
+            <td><a href="assets/demos/airpods_clean.webp">96%</a></td>
+            <td><a href="assets/demos/airpods_drag.webp">92%</a></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td>97.75%</td><td>98%</td><td>97.25%</td></tr>
+        </tfoot>
+      </table>
+      <p class="note">Click a task for three full replays or a score for a quick preview. <span><a href="assets/results.json">Results</a> <a href="assets/sensor-audit.json">Sensor audit</a></span></p>
+    </section>
+
+    <section id="handoff">
+      <h2>Demo · Moving the cup</h2>
+      <p>What if we move the cup out of reach after pickup?</p>
+      <figure>
+        <div class="player">
+          <video src="assets/handoff.mp4" poster="assets/handoff.jpg" controls muted loop playsinline
+                 preload="metadata" width="1280" height="480" aria-label="We move the marker, then the cup. One arm sets the marker down. The other picks it up and puts it in the cup."></video>
+          <div class="chapters moments" role="group" aria-label="Jump to a moment" hidden>
+            <button data-start="1.88" aria-pressed="false">Marker moves</button>
+            <button data-start="7.6" aria-pressed="false">Cup moves</button>
+            <button data-start="10.62" aria-pressed="false">Handoff</button>
+            <button data-start="23" aria-pressed="false">Insertion</button>
+          </div>
+        </div>
+      </figure>
+      <p>One arm sets the marker down. The other puts it in the cup.</p>
+      <p>We believe this approach can work on real robots. We plan to share our real-world results in a follow-up.</p>
+      <p><strong>We plan to release <a href="https://github.com/cheng-haha/DemoParty">DemoParty</a> soon. This real2sim2real framework powers our physically consistent simulations and photorealistic rendering.</strong></p>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol>
+        <li id="ref-intact">RoboParty. <a href="https://roboparty.github.io/INTACT-Zero/">INTACT-Zero</a>. 2026.</li>
+        <li id="ref-pi05">Physical Intelligence et al. <a href="https://arxiv.org/abs/2504.16054" title="π₀.₅: a Vision-Language-Action Model with Open-World Generalization">π<sub>0.5</sub></a>. 2025.</li>
+        <li id="ref-weng">Jiayi Weng. <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a>. 2026.</li>
+        <li id="ref-aspire">Runyu Lu et al. <a href="https://arxiv.org/html/2607.00272v2">ASPIRE</a>. 2026.</li>
+        <li id="ref-robosimstudio">Kaiyuan Chen et al. <a href="https://arxiv.org/abs/2610.18835">RoboSimStudio</a>. 2026.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <template id="controls">
+    <div class="controls">
+      <button class="toggle" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M6 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2A1 1 0 0 1 6 19.2Z"/>
+          <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+        </svg>
+      </button>
+      <span class="clock" aria-hidden="true">0:00</span>
+      <input type="range" min="0" max="1" step="0.02" value="0" aria-label="Seek">
+      <span class="duration" aria-hidden="true"></span>
+      <button class="speed" aria-label="Playback speed, 1×">1×</button>
+      <button class="expand" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="enter" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          <path class="exit" d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/>
+        </svg>
+      </button>
+    </div>
+  </template>
+
+  <dialog aria-labelledby="replay-title">
+    <div class="film-title"><span id="replay-title"></span><button class="close" aria-label="Close replay">×</button></div>
+    <img class="example" alt="Accelerated replay of a successful validation trial." hidden>
+    <button class="watch-full">Watch full replay</button>
+    <div class="versions" role="group" aria-label="Simulation setting">
+      <button data-mode="original">Random start</button>
+      <button data-mode="moved">Two moves</button>
+      <button data-mode="geometry">Geometry</button>
+    </div>
+    <video controls playsinline muted aria-label="Full simulation recording" aria-describedby="render-note"></video>
+    <div class="cameras" role="group" aria-label="Camera">
+      <button>Overhead</button><button></button><button></button>
+    </div>
+    <p class="note" id="render-note">* MuJoCo for fast iteration · Blender for demos only</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,282 @@
+{
+  "evaluation": "Historical simulation validation on 800 layouts. Random initialization and two drags share their starting layouts. Each trial counts once.",
+  "reference_commit": "f424dea99dfde14a51a7084e3026faf298bfe4ea",
+  "report_commit": "612d01039a3458644f068067fc268f3cf02d7bf7",
+  "proof_sha256": "c9f322b7ef9523cf9df89b23b705fb11f01abda74292553ba31fa3b86b53a100",
+  "conditions": {
+    "clean": "Random starting positions and orientations. No drag.",
+    "drag": "Two random displacements at preset stages. Both moves must take effect and the robot must finish. Blocked or missed drags count as failures.",
+    "geometry": "Random sizes and proportions on separate layouts, without drags. Size ranges depend on the task."
+  },
+  "drag_events": {
+    "applied": 796,
+    "blocked": 4,
+    "missing": 0
+  },
+  "tasks": {
+    "jepa": {
+      "clean": {
+        "success": 100,
+        "trials": 100,
+        "percent": 100.0
+      },
+      "drag": {
+        "success": 100,
+        "trials": 100,
+        "percent": 100.0
+      },
+      "geometry": {
+        "success": 100,
+        "trials": 100,
+        "percent": 100.0
+      },
+      "overall": {
+        "success": 300,
+        "trials": 300,
+        "percent": 100.0
+      }
+    },
+    "cube": {
+      "clean": {
+        "success": 100,
+        "trials": 100,
+        "percent": 100.0
+      },
+      "drag": {
+        "success": 100,
+        "trials": 100,
+        "percent": 100.0
+      },
+      "geometry": {
+        "success": 96,
+        "trials": 100,
+        "percent": 96.0
+      },
+      "overall": {
+        "success": 296,
+        "trials": 300,
+        "percent": 98.67
+      }
+    },
+    "marker": {
+      "clean": {
+        "success": 96,
+        "trials": 100,
+        "percent": 96.0
+      },
+      "drag": {
+        "success": 97,
+        "trials": 100,
+        "percent": 97.0
+      },
+      "geometry": {
+        "success": 97,
+        "trials": 100,
+        "percent": 97.0
+      },
+      "overall": {
+        "success": 290,
+        "trials": 300,
+        "percent": 96.67
+      }
+    },
+    "airpods": {
+      "clean": {
+        "success": 96,
+        "trials": 100,
+        "percent": 96.0
+      },
+      "drag": {
+        "success": 92,
+        "trials": 100,
+        "percent": 92.0
+      },
+      "geometry": {
+        "success": 98,
+        "trials": 100,
+        "percent": 98.0
+      },
+      "overall": {
+        "success": 286,
+        "trials": 300,
+        "percent": 95.33
+      }
+    }
+  },
+  "groups": {
+    "clean": {
+      "success": 392,
+      "trials": 400,
+      "percent": 98.0
+    },
+    "drag": {
+      "success": 389,
+      "trials": 400,
+      "percent": 97.25
+    },
+    "geometry": {
+      "success": 391,
+      "trials": 400,
+      "percent": 97.75
+    }
+  },
+  "overall": {
+    "success": 1172,
+    "trials": 1200,
+    "percent": 97.67
+  },
+  "examples": {
+    "description": "Selected validation successes. The WebP previews use arrows and scale labels. The full videos replay the same layouts and commands at 50 fps. Perturbation replays pause briefly to illustrate the two edits.",
+    "media_commit": "6b95a070313701ddcc7da3958f657cd7dc3bbfb9",
+    "tasks": {
+      "jepa": {
+        "clean": {
+          "clip": "demos/jepa_clean.webp",
+          "layout_sha256": "070e3b181646654148afd2d601ec72eba03a2c2e58ca1beb6c4801525c4f6d80",
+          "control_sha256": "ed67949af86289a905c6262acc80081c6bb5251c201d1ad99b6022665085eed2",
+          "webp_sha256": "af9421a47acb7084e1721eccc2f7479d12850030d991a9a39f2907d14a34a044",
+          "video": "jepa.mp4",
+          "video_sha256": "40d229da0197591bcc08a73884da3361214ea009f9a344fec425496f63380d6a",
+          "frames": 2248,
+          "control_steps": 2247
+        },
+        "drag": {
+          "clip": "demos/jepa_drag.webp",
+          "layout_sha256": "070e3b181646654148afd2d601ec72eba03a2c2e58ca1beb6c4801525c4f6d80",
+          "control_sha256": "37a2d81dead2bffff4762c9b9e62a3bc263cbf9ccac69e0ba7c97613ac400b72",
+          "webp_sha256": "07b00464e24af0841d491ebf769dce1d34652e633d9c378f6362cf41de168ef9",
+          "video": "move-jepa.mp4",
+          "video_sha256": "84f153468884c48b4a49f93490abad7ef538a972f99d460e7c8c594b00fc79ce",
+          "frames": 2359,
+          "control_steps": 2278
+        },
+        "geometry": {
+          "clip": "demos/jepa_geometry.webp",
+          "layout_sha256": "ea98a61fe71fa47e3fbac61331b12caa6a8d385e68ddef2abd8c6a35d346be95",
+          "control_sha256": "a9f91eb7a9560102a344c3444eb72b98df16db920bcaf3e037452d2da8d0ee47",
+          "webp_sha256": "f612692d557918425579b1ab7912283619c85fd87fb8599e3a702c3befc6f354",
+          "video": "geometry-jepa.mp4",
+          "video_sha256": "abbe874d00f27911491fd0dc1a46ae6769df3f285bb062012b08f08aee3ffbb3",
+          "frames": 2212,
+          "control_steps": 2211
+        }
+      },
+      "cube": {
+        "clean": {
+          "clip": "demos/cube_clean.webp",
+          "layout_sha256": "db023a5d270d4a5afb110a854eb248c70ddfa464b6771122bcc2fb99d164c5a1",
+          "control_sha256": "1d5fd372c31b70ef1fc7506449d9b4dc50f803456bb0186ddf9e6eb327009c07",
+          "webp_sha256": "14db16a4b4eb917411bbea834d9158d69780522945f44afdfb3af530a78add82",
+          "video": "cube.mp4",
+          "video_sha256": "28420753c43820c02c73aa5b5e45b9da0822dfba2c10e5a9abe33a6f14f99e94",
+          "frames": 911,
+          "control_steps": 910
+        },
+        "drag": {
+          "clip": "demos/cube_drag.webp",
+          "layout_sha256": "db023a5d270d4a5afb110a854eb248c70ddfa464b6771122bcc2fb99d164c5a1",
+          "control_sha256": "74740900360e76a64d2936b16ddcbc976f0a3966f0827ab9a7149d5cf4454aeb",
+          "webp_sha256": "e6e26dfcf2ecf930df276a203f3e89a975f70af22d6b4bbc7287a27851d78430",
+          "video": "move-cube.mp4",
+          "video_sha256": "cb3de2befd8ee1058d4102982cfdbb3e465c5bfbf279f80773a640e35b396cb5",
+          "frames": 1054,
+          "control_steps": 973
+        },
+        "geometry": {
+          "clip": "demos/cube_geometry.webp",
+          "layout_sha256": "7d8e6bd4e17c64aae215ee02bee51a4cd740e729c3ec142afbf935ea36658147",
+          "control_sha256": "ed638117f90733b587b6234e5c3f0f295e4109873357b1a5697b0628c6c50992",
+          "webp_sha256": "c2de289a7f30f39d0da7680d1967cb51183e7bf417f1b3b6cc0263fb89c3416e",
+          "video": "geometry-cube.mp4",
+          "video_sha256": "6e62ad3df3055e2c3bcff13732f2e45257a415ed980ce0d9991b21354780fc30",
+          "frames": 905,
+          "control_steps": 904
+        }
+      },
+      "marker": {
+        "clean": {
+          "clip": "demos/marker_clean.webp",
+          "layout_sha256": "7207f3770806fed2783f8fe10a7b146be7e5e2a2ffba9b4ebce708c73ede2052",
+          "control_sha256": "e620842a64330d856068fcddafce0698f271c3f59545fa7df7056fea49b5a73c",
+          "webp_sha256": "f3fb2c84ad8944641073ae6f07bbed25394ac22f0c1259b8b9ecae83ff313c7c",
+          "video": "marker.mp4",
+          "video_sha256": "e62c99c62bc779af05208682b10baffd08e61446f70742a788294846d6b7b06c",
+          "frames": 671,
+          "control_steps": 670
+        },
+        "drag": {
+          "clip": "demos/marker_drag.webp",
+          "layout_sha256": "7207f3770806fed2783f8fe10a7b146be7e5e2a2ffba9b4ebce708c73ede2052",
+          "control_sha256": "26d738c91fcf6ecff6723eb97d449b5e7be3ca6a6054d967379908df5b0acc30",
+          "webp_sha256": "537894be7820ac4c072f8316b6407fe8b506436e3be77903671122711207357d",
+          "video": "move-marker.mp4",
+          "video_sha256": "a09ad6a88ad5701408e8c0a5b87bb4719dbd8f35b783d566e91a5bd5383c4944",
+          "frames": 879,
+          "control_steps": 780
+        },
+        "geometry": {
+          "clip": "demos/marker_geometry.webp",
+          "layout_sha256": "145ad755d894e6f793d1f0cb401023f60b555f9b93ae6ae615081cb5808f99ad",
+          "control_sha256": "8b2f14af70c64ba3ca0ea49b74b02e983f960692eb3bd574daf34d5f554969a2",
+          "webp_sha256": "355695e14f309d40796acb998253b627e036d26fe454c2ff20e9c5f962d45cfe",
+          "video": "geometry-marker.mp4",
+          "video_sha256": "a23e0258ccddc738b2a5be6ddef19555fcbc66db64c38d931c544e700bb87493",
+          "frames": 920,
+          "control_steps": 919
+        }
+      },
+      "airpods": {
+        "clean": {
+          "clip": "demos/airpods_clean.webp",
+          "layout_sha256": "9b91b6917c677f1734b65a99644f93d68eaf649115c750e128f852927f992cb3",
+          "control_sha256": "ccd3bfc12ad2905675871a95d0c7b584fbec3ecab0d4e1af25a33f1e97651558",
+          "webp_sha256": "bf3b423ced49d61b3d538acdd9ce3ea2388f11c315afe07ceec4d04b4fee888a",
+          "video": "airpods.mp4",
+          "video_sha256": "8102de85f49572e31f7c6501498482d1900534677338b596c476c8fbe8e037a0",
+          "frames": 931,
+          "control_steps": 930
+        },
+        "drag": {
+          "clip": "demos/airpods_drag.webp",
+          "layout_sha256": "9b91b6917c677f1734b65a99644f93d68eaf649115c750e128f852927f992cb3",
+          "control_sha256": "1889578040e9f3845b2321efcaa9b3876490e5a05bb8489bf5a9b22ebfc04aef",
+          "webp_sha256": "bf32e844c17c9e6722c531a979d1c6453e5813f8ea50c8e77e702cbc04660118",
+          "video": "move-airpods.mp4",
+          "video_sha256": "88532367918a519185a5bffe2f5ab3756fa5176aa9ad91c836506a6236fcfcab",
+          "frames": 1140,
+          "control_steps": 1059
+        },
+        "geometry": {
+          "clip": "demos/airpods_geometry.webp",
+          "layout_sha256": "2a29536e9f0cc71cf0addfacbe8a5f83ee4d5e67d8ffc902c8e4555dc0341358",
+          "control_sha256": "30f7068ac32adb17ccb56c01a6ea387807f78f341b263d0a55512d7f9b8e935e",
+          "webp_sha256": "a4d4e0963c4e7ca5e547d446663c415919acc83c51d0da8c8f58c6826bd0f59b",
+          "video": "geometry-airpods.mp4",
+          "video_sha256": "ab531f9abf45506641fffe9f3cfe5946fdc11b5269aaf675c26516eb65ae7300",
+          "frames": 1101,
+          "control_steps": 1100
+        }
+      }
+    },
+    "rendering": {
+      "source": "DP4 R5 Blender Cycles bake and OptiX replay of recorded YAM motion",
+      "controller_sha256": "1b0d2f9209273ad28fa9397e7fd3b4d34c49d941692d737f2979f8709e91c05e",
+      "render_commit": "c251de1fe95d2e9171e9e1071551fcc0c22e362e",
+      "resolution": [
+        1920,
+        480
+      ],
+      "fps": 50,
+      "observations": "The controller receives simulated RGB and joint readings during execution. The rendered views and edit indicators are for playback only."
+    },
+    "handoff": {
+      "description": "A separate marker perturbation example with set-down and regrasp.",
+      "layout_sha256": "6e0486ca456f567f3ae7be94aa07c626fc52f3cdefdd958e568a234411827a6e",
+      "control_sha256": "1f9d89e01a93b76d1948ccd243633a36cbef4c5c26d359f6514754f6f92b9abb",
+      "video": "handoff-views.mp4",
+      "video_sha256": "95c40ef9c7c7d367bd8968ba0c40a8df524e0d359a619f245f166b4bb80a4012",
+      "frames": 1395,
+      "control_steps": 1296
+    }
+  }
+}

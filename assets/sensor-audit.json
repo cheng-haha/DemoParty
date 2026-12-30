@@ -1,0 +1,87 @@
+{
+  "scope": "Paired replay of the 1,200 historical validation trials. The reference ran the simulation. A separate process recomputed commands from the same sensor stream.",
+  "reference_commit": "f424dea99dfde14a51a7084e3026faf298bfe4ea",
+  "candidate_commit": "e7ca8be5d53d183c7ce5a1df2527b19ef792dac9",
+  "verification_commit": "4d3c3f977bcb84996956efdd998c921b85e08d04",
+  "report_commit": "612d01039a3458644f068067fc268f3cf02d7bf7",
+  "proof_sha256": "c9f322b7ef9523cf9df89b23b705fb11f01abda74292553ba31fa3b86b53a100",
+  "candidate": {
+    "source_bytes": 26071,
+    "source_sha256": "1b0d2f9209273ad28fa9397e7fd3b4d34c49d941692d737f2979f8709e91c05e",
+    "zip_bytes": 11052,
+    "archive_sha256": "781d58b04cd43af89fb0f91f4aea4b63c20be013f8b83dcfbf3fd97b3f7e56c7"
+  },
+  "inputs": [
+    "Task name and step index",
+    "Overhead RGB image when requested",
+    "Joint angles and gripper openings"
+  ],
+  "priors": [
+    "Camera and robot calibration",
+    "Color thresholds",
+    "Task-specific geometry and grasp offsets"
+  ],
+  "excluded": [
+    "Ground-truth object poses, sizes and scale factors",
+    "Contact flags",
+    "Drag events",
+    "Random seeds",
+    "Task scores"
+  ],
+  "limitations": "The policy estimates locations and sizes using RGB and geometric priors. The origin of every historical constant has not been independently verified. Agreement applies to the recorded inputs only.",
+  "matched_command_traces": 1200,
+  "overall": {
+    "trials": 1200,
+    "control_steps": 1662751,
+    "rgb_frames": 53250
+  },
+  "groups": {
+    "clean": {
+      "trials": 400,
+      "control_steps": 551921,
+      "rgb_frames": 17467
+    },
+    "drag": {
+      "trials": 400,
+      "control_steps": 619581,
+      "rgb_frames": 19821
+    },
+    "geometry": {
+      "trials": 400,
+      "control_steps": 491249,
+      "rgb_frames": 15962
+    }
+  },
+  "tasks": {
+    "jepa": {
+      "trials": 300,
+      "control_steps": 730173,
+      "rgb_frames": 20850
+    },
+    "cube": {
+      "trials": 300,
+      "control_steps": 283604,
+      "rgb_frames": 5275
+    },
+    "marker": {
+      "trials": 300,
+      "control_steps": 282706,
+      "rgb_frames": 8146
+    },
+    "airpods": {
+      "trials": 300,
+      "control_steps": 366268,
+      "rgb_frames": 18979
+    }
+  },
+  "cross_run_check": {
+    "description": "Compared with a separate rendering of the same layouts. The action traces matched despite differences in sensor hashes.",
+    "matching_episode_hashes": {
+      "outcome": 1200,
+      "steps": 1200,
+      "frames": 1200,
+      "sensors": 0,
+      "actions": 1200
+    }
+  }
+}

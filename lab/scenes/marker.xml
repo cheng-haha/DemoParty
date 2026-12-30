@@ -1,0 +1,62 @@
+<mujoco model="yam_i2rt_bimanual">
+  <include file="yam.xml" />
+  <worldbody>
+    <geom type="box" size="0.5035 0.6945 0.012" pos="0.5451 -0.392 0.7574" rgba="0.82 0.84 0.85 1" euler="0 0 0" name="table" />
+    <body name="marker" pos="0.255 -0.195 0.7786" euler="0 0 0.4">
+      <freejoint name="marker" />
+      <geom type="box" size="0.003 0.009 0.006" pos="-0.072 0 0" rgba="0.08 0.44 0.97 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.003 0.006 0.009" pos="-0.072 0 0" rgba="0.08 0.44 0.97 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.05 0.009 0.006" pos="-0.019 0 0" rgba="0.95 0.963 0.98 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.05 0.006 0.009" pos="-0.019 0 0" rgba="0.95 0.963 0.98 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.022 0.009 0.006" pos="0.053 0 0" rgba="0.08 0.44 0.97 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.022 0.006 0.009" pos="0.053 0 0" rgba="0.08 0.44 0.97 1" euler="0 0 0" density="195" />
+      <geom type="box" size="0.004 0.0091 0.0091" pos="0.021 0 0" rgba="0.065 0.08 0.11 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="cup" pos="0.44 -0.04 0.7696" euler="0 0 0">
+      <freejoint name="cup" />
+      <geom type="cylinder" size="0.048 0.003" pos="0 0 0.003" rgba="0.52 0.8 0.62 1" euler="0 0 0" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.045 0 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 0" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0434666622 0.011646857 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 0.261799388" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0389711432 0.0225 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 0.523598776" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0318198052 0.0318198052 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 0.785398163" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0225 0.0389711432 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 1.04719755" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.011646857 0.0434666622 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 1.30899694" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="2.7554553e-18 0.045 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 1.57079633" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.011646857 0.0434666622 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 1.83259571" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0225 0.0389711432 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 2.0943951" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0318198052 0.0318198052 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 2.35619449" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0389711432 0.0225 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 2.61799388" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0434666622 0.011646857 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 2.87979327" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.045 5.5109106e-18 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 3.14159265" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0434666622 -0.011646857 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 3.40339204" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0389711432 -0.0225 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 3.66519143" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0318198052 -0.0318198052 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 3.92699082" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.0225 -0.0389711432 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 4.1887902" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-0.011646857 -0.0434666622 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 4.45058959" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="-8.26636589e-18 -0.045 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 4.71238898" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.011646857 -0.0434666622 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 4.97418837" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0225 -0.0389711432 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 5.23598776" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0318198052 -0.0318198052 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 5.49778714" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0389711432 -0.0225 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 5.75958653" />
+      <geom type="box" size="0.0025 0.0063 0.04" pos="0.0434666622 -0.011646857 0.044" rgba="0.52 0.8 0.62 1" euler="0 0 6.02138592" />
+    </body>
+    <body name="pen_red" pos="0.469525886 -0.0570467781 0.847083545" quat="0.96412418 0.0158005247 0.058968361 -0.258336295">
+      <freejoint name="pen_red" />
+      <geom type="cylinder" size="0.0079 0.003" pos="0 0 0.068" rgba="0.92 0.17 0.16 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.0075 0.051" pos="0 0 0.014" rgba="0.885 0.876 0.83 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.0079 0.017" pos="0 0 -0.054" rgba="0.92 0.17 0.16 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.00754 0.001" pos="0 0 -0.028" rgba="0.92 0.17 0.16 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" size="0.00754 0.0005" pos="0 0 -0.032" rgba="0.065 0.08 0.11 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" size="0.00754 0.0015" pos="0 0 0.056" rgba="0.92 0.17 0.16 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="pen_black" pos="0.469525886 -0.0229532219 0.847083545" quat="0.96412418 -0.0158005247 0.058968361 0.258336295">
+      <freejoint name="pen_black" />
+      <geom type="cylinder" size="0.0079 0.003" pos="0 0 -0.068" rgba="0.065 0.08 0.11 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.0075 0.051" pos="0 0 -0.014" rgba="0.885 0.876 0.83 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.0079 0.017" pos="0 0 0.054" rgba="0.065 0.08 0.11 1" euler="0 0 0" density="530" />
+      <geom type="cylinder" size="0.00754 0.001" pos="0 0 0.028" rgba="0.065 0.08 0.11 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" size="0.00754 0.0005" pos="0 0 0.032" rgba="0.065 0.08 0.11 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" size="0.00754 0.0015" pos="0 0 -0.056" rgba="0.065 0.08 0.11 1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    </body>
+  </worldbody>
+</mujoco>
