@@ -221,3 +221,21 @@ window.addEventListener('scroll', trackSection, { passive: true });
 window.addEventListener('resize', trackSection);
 window.addEventListener('hashchange', trackSection);
 trackSection();
+
+const copyBib = document.getElementById('copy-bib');
+if (copyBib && navigator.clipboard?.writeText) {
+  copyBib.hidden = false;
+  let resetLabel;
+  copyBib.addEventListener('click', async () => {
+    const bib = document.getElementById('bibtex');
+    try {
+      await navigator.clipboard.writeText(bib.textContent);
+      copyBib.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(bib);
+      copyBib.textContent = 'Copy selection';
+    }
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => { copyBib.textContent = 'Copy BibTeX'; }, 2000);
+  });
+}

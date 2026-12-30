@@ -150,6 +150,18 @@ ol { padding-left: 1.6em; font-size: 16px; margin: 12px 0 0; }
 li { padding: 4px 0 4px 4px; }
 li::marker { color: var(--muted); }
 li:target { background: #fff5ce; border-radius: 4px; }
+.citation-heading { display: flex; align-items: baseline; justify-content: space-between; }
+#copy-bib { font: 500 13px var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+#copy-bib:hover { color: var(--ink); }
+#citation pre {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border-radius: 8px;
+  font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 footer { padding: 23px 0 38px; border-top: 1px solid var(--rule); }
 footer a { text-decoration: none; }
 #page-note {
