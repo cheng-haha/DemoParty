@@ -1,0 +1,35 @@
+<mujoco model="yam_i2rt_bimanual">
+  <include file="yam.xml" />
+  <worldbody>
+    <geom type="box" size="0.5035 0.6945 0.012" pos="0.5451 -0.392 0.7574" rgba="0.82 0.84 0.85 1" euler="0 0 0" name="table" />
+    <body name="J" pos="0.219 -0.216412793 0.7811" euler="0 0 -1.27079633">
+      <freejoint name="J" />
+      <geom type="box" size="0.034 0.007 0.0115" pos="0.022 0.011 0" rgba="0.08 0.44 0.97 1" euler="0 0 -1.57079633" density="230" />
+      <geom type="box" size="0.0145108644 0.007 0.0115" pos="0.0155 -0.0295 0" rgba="0.08 0.44 0.97 1" euler="0 0 -2.17084654" density="230" />
+      <geom type="box" size="0.014 0.007 0.0115" pos="-0.002 -0.039 0" rgba="0.08 0.44 0.97 1" euler="0 0 3.14159265" density="230" />
+      <geom type="box" size="0.0133077641 0.007 0.0115" pos="-0.0195 -0.031 0" rgba="0.08 0.44 0.97 1" euler="0 0 2.25311288" density="230" />
+    </body>
+    <body name="E" pos="0.219 -0.0664127934 0.7811" euler="0 0 -2.07079633">
+      <freejoint name="E" />
+      <geom type="box" size="0.042 0.007 0.0115" pos="-0.026 0 0" rgba="0.12 0.75 0.48 1" euler="0 0 1.57079633" density="230" />
+      <geom type="box" size="0.029 0.007 0.0115" pos="0 -0.039 0" rgba="0.12 0.75 0.48 1" euler="0 0 0" density="230" />
+      <geom type="box" size="0.029 0.007 0.0115" pos="0 0 0" rgba="0.12 0.75 0.48 1" euler="0 0 0" density="230" />
+      <geom type="box" size="0.029 0.007 0.0115" pos="0 0.039 0" rgba="0.12 0.75 0.48 1" euler="0 0 0" density="230" />
+    </body>
+    <body name="P" pos="0.219 -0.536412793 0.7811" euler="0 0 -1.07079633">
+      <freejoint name="P" />
+      <geom type="box" size="0.0435 0.007 0.0115" pos="-0.025 -0.0015 0" rgba="0.92 0.17 0.16 1" euler="0 0 1.57079633" density="230" />
+      <geom type="box" size="0.0245 0.007 0.0115" pos="-0.0035 0 0" rgba="0.92 0.17 0.16 1" euler="0 0 0" density="230" />
+      <geom type="box" size="0.0245 0.007 0.0115" pos="-0.0035 0.039 0" rgba="0.92 0.17 0.16 1" euler="0 0 0" density="230" />
+      <geom type="box" size="0.0105 0.007 0.0115" pos="0.0225 0.033 0" rgba="0.92 0.17 0.16 1" euler="0 0 -0.927295218" density="230" />
+      <geom type="box" size="0.011 0.007 0.0115" pos="0.027 0.019 0" rgba="0.92 0.17 0.16 1" euler="0 0 -1.57079633" density="230" />
+      <geom type="box" size="0.0101063352 0.007 0.0115" pos="0.0225 0.0055 0" rgba="0.92 0.17 0.16 1" euler="0 0 -2.25652584" density="230" />
+    </body>
+    <body name="A" pos="0.219 -0.366412793 0.7811" euler="0 0 -1.97079633">
+      <freejoint name="A" />
+      <geom type="box" size="0.0455470328 0.007 0.0115" pos="-0.0145 0 0" rgba="0.98 0.74 0.08 1" euler="0 0 -1.91856331" density="230" />
+      <geom type="box" size="0.0455470328 0.007 0.0115" pos="0.0145 0 0" rgba="0.98 0.74 0.08 1" euler="0 0 -1.22302934" density="230" />
+      <geom type="box" size="0.021 0.007 0.0115" pos="0 -0.01 0" rgba="0.98 0.74 0.08 1" euler="0 0 0" density="230" />
+    </body>
+  </worldbody>
+</mujoco>
